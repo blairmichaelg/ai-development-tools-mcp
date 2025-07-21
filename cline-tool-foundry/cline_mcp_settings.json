@@ -1,0 +1,82 @@
+{
+    "mcpServers": {
+        "code-analysis-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.code_analysis_server.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio",
+            "requestTimeout": 600,
+            "autoApprove": [
+                "format_file",
+                "list_tools"
+            ]
+        },
+        "doc-validation-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.doc_validation_server.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio",
+            "autoApprove": [
+                "validate_documentation",
+                "generate_docstrings"
+            ]
+        },
+        "semantic-refactor-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.semantic_refactor_server.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio",
+            "autoApprove": [
+                "find_unused_symbols",
+                "suggest_refactoring_pattern",
+                "generate_code_summary"
+            ]
+        },
+        "test-runner-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.test_runner_server.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio",
+            "requestTimeout": 600
+        },
+        "critique-refine-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.critique_refine.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio",
+            "autoApprove": [
+                "run_critique_refine_loop"
+            ]
+        },
+        "code-graph-server": {
+            "command": "c:/Users/Michael/projects/cline-tool-foundry/.venv/Scripts/python.exe",
+            "args": ["-m", "mcp_servers.code_graph_server.server"],
+            "cwd": "c:/Users/Michael/projects/cline-tool-foundry",
+            "disabled": false,
+            "env": {
+                "PYTHONPATH": "c:/Users/Michael/projects/cline-tool-foundry"
+            },
+            "transport": "stdio"
+        }
+    }
+}

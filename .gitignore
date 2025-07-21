@@ -1,0 +1,103 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+.ENV/
+.env
+.venv
+*/venv/
+*/.venv/
+
+# API Keys and Secrets
+*.env
+.env.*
+secrets/
+**/secrets/
+*.key
+*.pem
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# MCP and Claude specific
+*.mcp.json.backup
+claude_desktop_config.json.backup
+
+# Project specific
+knowledge_graph.json
+*.db
+*.sqlite
+
+# Embedded git repositories (separate projects)
+AI-self-improvement-engine/
+Personal Assistant Files/
+Windows-Maintenance-Script/
+cline-tool-foundry/mcp_servers/critique_refine/
+cline-tool-foundry/tools/gemini-cli-openai/
+fun-dead-trader/
+global-mcp-servers/github-mcp-server/
+global-mcp-servers/microsoft-mcp-server/

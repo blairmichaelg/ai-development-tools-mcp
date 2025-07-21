@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "code-analysis-server": {
+      "entityType": "MCP_Server",
+      "observations": [
+        "STATUS: FULLY TESTED AND WORKING",
+        "Found 12 real code issues: unused imports, formatting, variables",
+        "Successfully reformatted Python code with black",
+        "Tools: analyze_code, format_file, execute_process_command, confirm_proceed",
+        "Uses flake8 for linting, black for formatting"
+      ]
+    },
+    "doc-validation-server": {
+      "entityType": "MCP_Server",
+      "observations": [
+        "STATUS: FULLY TESTED AND WORKING",
+        "Detected missing H1 headers and broken links",
+        "Generated Google-style docstring automatically",
+        "Tools: validate_documentation, generate_docstrings",
+        "Supports Markdown, reST, multiple docstring styles"
+      ]
+    },
+    "memory-server": {
+      "entityType": "MCP_Server",
+      "observations": [
+        "STATUS: CURRENTLY TESTING",
+        "Knowledge graph storage working",
+        "Tools: create_entities, create_relations, search_nodes, read_graph",
+        "JSON-based persistent storage"
+      ]
+    }
+  },
+  "relations": [
+    {
+      "from": "code-analysis-server",
+      "relationType": "provides",
+      "to": "Python code quality analysis"
+    },
+    {
+      "from": "doc-validation-server",
+      "relationType": "provides",
+      "to": "Documentation validation"
+    },
+    {
+      "from": "memory-server",
+      "relationType": "provides",
+      "to": "Knowledge graph storage"
+    }
+  ]
+}
