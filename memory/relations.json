@@ -1,0 +1,537 @@
+[
+  {
+    "from_entity": "validation-testing-strategy",
+    "relation_type": "validates_against",
+    "to_entity": "project-success-metrics",
+    "confidence": 1,
+    "metadata": {
+      "relationship_type": "validation_criteria"
+    },
+    "created_at": "2025-07-23T19:30:16.803872",
+    "source": "validation_planning",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "validation-testing-strategy",
+    "relation_type": "includes_task",
+    "to_entity": "testing-coverage-enhancement",
+    "confidence": 1,
+    "metadata": {
+      "priority": "medium",
+      "task_type": "testing"
+    },
+    "created_at": "2025-07-23T19:31:35.644555",
+    "source": "validation_planning",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "ai-engine-enterprise-features",
+    "relation_type": "implements",
+    "to_entity": "memory-learning-infrastructure",
+    "confidence": 1,
+    "metadata": {
+      "implementation_type": "learning_system"
+    },
+    "created_at": "2025-07-23T19:42:31.004947",
+    "source": "feature_implementation",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "project-configuration-system",
+    "relation_type": "manages",
+    "to_entity": "dependency-ecosystem-analysis",
+    "confidence": 1,
+    "metadata": {
+      "management_type": "dependency_coordination"
+    },
+    "created_at": "2025-07-23T19:42:31.004947",
+    "source": "configuration_management",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "code-graph-comprehensive-analysis",
+    "relation_type": "identified_issues",
+    "to_entity": "circular-dependency-issues",
+    "confidence": 1,
+    "metadata": {
+      "issue_type": "circular_dependencies",
+      "count": 2
+    },
+    "created_at": "2025-07-23T19:59:55.605239",
+    "source": "dependency_analysis",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "code-graph-comprehensive-analysis",
+    "relation_type": "provides_capability",
+    "to_entity": "semantic-search-capabilities",
+    "confidence": 1,
+    "metadata": {
+      "capability_type": "semantic_search",
+      "entries": 925
+    },
+    "created_at": "2025-07-23T19:59:55.605239",
+    "source": "capability_analysis",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "memory-server-testing-history",
+    "relation_type": "validates_fix",
+    "to_entity": "memory-server-parameter-fix-july-24",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T00:29:26.498003",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "mcp-server-status",
+    "relation_type": "documented_issues_in",
+    "to_entity": "mcp-server-debugging-log",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T00:29:26.498003",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "development-practices-unified",
+    "relation_type": "enables_infrastructure",
+    "to_entity": "mcp-server-status",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T00:29:26.498003",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Enhanced Critique-Refine Server",
+    "relation_type": "related_to",
+    "to_entity": "EnhancedRoleManager",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Enhanced Critique-Refine Server",
+    "relation_type": "related_to",
+    "to_entity": "EnhancedStrategyManager",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Enhanced Critique-Refine Server",
+    "relation_type": "related_to",
+    "to_entity": "AdvancedContentAnalyzer",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Enhanced Critique-Refine Server",
+    "relation_type": "related_to",
+    "to_entity": "AdvancedCacheManager",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "EnhancedRoleManager",
+    "relation_type": "related_to",
+    "to_entity": "Enhanced Role Templates",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "EnhancedStrategyManager",
+    "relation_type": "related_to",
+    "to_entity": "Advanced Strategies",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "EnhancedRoleManager",
+    "relation_type": "related_to",
+    "to_entity": "AdvancedContentAnalyzer",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "EnhancedStrategyManager",
+    "relation_type": "related_to",
+    "to_entity": "AdvancedContentAnalyzer",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "AdvancedCacheManager",
+    "relation_type": "related_to",
+    "to_entity": "Enhanced Role Templates",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "AdvancedCacheManager",
+    "relation_type": "related_to",
+    "to_entity": "Advanced Strategies",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T12:28:23.979391",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-analyzer-architecture",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-symbol-analyzer",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-analyzer-architecture",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-pattern-analyzer",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-symbol-analyzer",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-core-infrastructure",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-pattern-analyzer",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-core-infrastructure",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-symbol-analyzer",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-utils-package",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "semantic-refactor-pattern-analyzer",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-utils-package",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T20:53:51.796996",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-server-analysis",
+    "relation_type": "related_to",
+    "to_entity": "test-runner-critical-functions",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-server-analysis",
+    "relation_type": "related_to",
+    "to_entity": "test-runner-mcp-issues",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-core-infrastructure",
+    "relation_type": "related_to",
+    "to_entity": "test-runner-mcp-issues",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-refactor-plan",
+    "relation_type": "related_to",
+    "to_entity": "test-runner-critical-functions",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-refactor-plan",
+    "relation_type": "related_to",
+    "to_entity": "test-runner-mcp-issues",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-runner-core-infrastructure",
+    "relation_type": "related_to",
+    "to_entity": "semantic-refactor-core-infrastructure",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-24T21:15:22.438359",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "code-analysis-server-testing-phase2-success",
+    "relation_type": "contributes_to",
+    "to_entity": "mcp-server-testing-project-phase2",
+    "confidence": 1.0,
+    "metadata": {
+      "contribution_type": "testing_milestone",
+      "impact_level": "major"
+    },
+    "created_at": "2025-07-26T10:33:06.329076",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "code-analysis-server-current-status",
+    "relation_type": "status_update",
+    "to_entity": "mcp-server-testing-project-phase2",
+    "confidence": 1.0,
+    "metadata": {
+      "project_phase": "Phase 2",
+      "completion_percentage": "73%"
+    },
+    "created_at": "2025-07-26T10:33:06.329076",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Server Testing Project - Phase 3",
+    "relation_type": "contains_milestone",
+    "to_entity": "Doc-validation Server Testing Success",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T11:47:39.995730",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Doc-validation Server Testing Success",
+    "relation_type": "validates",
+    "to_entity": "Testing Infrastructure - Phase 3",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T11:47:39.995730",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Testing Infrastructure - Phase 3",
+    "relation_type": "builds_upon",
+    "to_entity": "MCP Server Testing Project - Phase 2",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T11:47:39.995730",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Phase 3 Strategic Plan",
+    "relation_type": "based_on",
+    "to_entity": "Doc-validation Server Testing Success",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T16:27:39.355531",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Testing Methodology Template",
+    "relation_type": "instantiates",
+    "to_entity": "Testing Infrastructure - Phase 3",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T16:27:39.355531",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Phase 3 Progress Tracker",
+    "relation_type": "tracks",
+    "to_entity": "MCP Server Testing Project - Phase 3",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T16:27:39.355531",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Phase 3 Strategic Plan",
+    "relation_type": "utilizes",
+    "to_entity": "MCP Testing Methodology Template",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T16:27:39.355531",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Doc-validation Server Testing Success",
+    "relation_type": "validates",
+    "to_entity": "MCP Testing Methodology Template",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T16:27:39.355531",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Phase 3 Testing Project - COMPLETE",
+    "relation_type": "includes",
+    "to_entity": "Code-Graph Server Testing Success",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:11:06.554464",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Code-Graph Server Testing Success",
+    "relation_type": "validates",
+    "to_entity": "MCP Testing Methodology Template",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:11:06.554464",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Testing System Confidence Assessment",
+    "relation_type": "evaluates",
+    "to_entity": "Phase 3 Testing Project - COMPLETE",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:11:06.554464",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Phase 3 Testing Project - COMPLETE",
+    "relation_type": "completes",
+    "to_entity": "MCP Server Testing Project - Phase 3",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:11:06.554464",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Server Testing Project - Master Summary",
+    "relation_type": "utilizes",
+    "to_entity": "MCP Testing Methodology Template",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:13:48.243210",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "Current MCP Server Status - Post Phase 3",
+    "relation_type": "based_on",
+    "to_entity": "MCP Testing System Confidence Assessment",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:13:48.243210",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Server Testing Project - Master Summary",
+    "relation_type": "includes",
+    "to_entity": "Phase 3 Testing Project - COMPLETE",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-26T17:13:48.243210",
+    "source": "user_input",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Server Testing Methodology - 5-Pattern Framework",
+    "relation_type": "provides_implementation_for",
+    "to_entity": "MCP Testing Implementation Guide",
+    "confidence": 1.0,
+    "metadata": {
+      "relationship_type": "methodology_to_implementation"
+    },
+    "created_at": "2025-07-26T17:30:54.443994",
+    "source": "knowledge_organization",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "MCP Server Testing Project - Phase 3",
+    "relation_type": "developed_methodology",
+    "to_entity": "MCP Server Testing Methodology - 5-Pattern Framework",
+    "confidence": 1.0,
+    "metadata": {
+      "outcome": "proven_success"
+    },
+    "created_at": "2025-07-26T17:30:54.443994",
+    "source": "project_completion",
+    "bidirectional": false
+  },
+  {
+    "from_entity": "test-debugging-session",
+    "relation_type": "tested_with",
+    "to_entity": "Enhanced Critique-Refine Server",
+    "confidence": 1.0,
+    "metadata": {},
+    "created_at": "2025-07-27T06:52:09.370246",
+    "source": "user_input",
+    "bidirectional": false
+  }
+]

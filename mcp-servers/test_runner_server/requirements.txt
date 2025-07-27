@@ -1,0 +1,57 @@
+# Core MCP Framework
+fastmcp>=2.10.6
+mcp>=1.0.0
+pydantic>=2.0.0
+
+# Testing Frameworks Support
+pytest>=8.0.0
+pytest-cov>=4.0.0
+pytest-xdist>=3.0.0  # Parallel execution
+pytest-benchmark>=4.0.0  # Performance benchmarking
+pytest-html>=4.0.0  # HTML reporting
+pytest-json-report>=1.5.0  # JSON reporting
+pytest-mock>=3.12.0  # Mock testing
+pytest-asyncio>=0.23.0  # Async testing
+pytest-timeout>=2.3.0  # Test timeouts
+pytest-sugar>=1.0.0  # Better output
+pytest-clarity>=1.0.1  # Better assertions
+
+# Coverage Analysis
+coverage>=7.0.0
+coverage-badge>=1.1.0
+
+# Performance & Profiling
+line-profiler>=4.0.0
+memory-profiler>=0.61.0
+py-spy>=0.3.14  # Advanced profiling
+
+# Test Discovery & Analysis
+astroid>=3.0.0  # AST analysis
+ast-grep>=0.3.0  # Pattern matching
+
+# File System Monitoring (Watch Mode)
+watchdog>=4.0.0
+
+# Concurrent Processing
+asyncio-pool>=0.6.0
+concurrent-futures>=3.1.1
+
+# Reporting & Visualization
+rich>=13.0.0  # Beautiful terminal output
+plotly>=5.17.0  # Charts and graphs
+pandas>=2.1.0  # Data analysis
+
+# Configuration & Utilities
+pyyaml>=6.0.1
+toml>=0.10.2
+click>=8.1.0  # CLI utilities
+dataclasses-json>=0.6.0
+
+# Optional AI Integration for Failure Analysis
+openai>=1.0.0  # Optional: AI failure analysis
+anthropic>=0.25.0  # Optional: AI suggestions
+
+# Development & Testing
+black>=23.0.0
+flake8>=7.0.0
+mypy>=1.8.0

@@ -1,0 +1,84 @@
+{
+  "statistics": {
+    "total_entities": 42,
+    "total_relations": 49,
+    "entity_types": {
+      "debugging_analysis": 2,
+      "tool_analysis": 1,
+      "code_analysis": 2,
+      "improvement_project": 1,
+      "test": 7,
+      "architectural_pattern": 1,
+      "infrastructure_analysis": 2,
+      "quality_analysis": 1,
+      "improvement_opportunities": 1,
+      "ai_analysis": 1,
+      "action_plan": 2,
+      "quality_strategy": 1,
+      "performance_analysis": 2,
+      "measurement_framework": 1,
+      "refactoring_task": 1,
+      "enhancement_task": 1,
+      "documentation_task": 1,
+      "testing_task": 1,
+      "configuration_management": 1,
+      "enterprise_architecture": 1,
+      "dependency_management": 1,
+      "infrastructure_component": 1,
+      "ai_system_component": 1,
+      "learning_system": 1,
+      "development_practices": 2,
+      "code_graph_analysis": 1,
+      "technical_debt": 1,
+      "analysis_capability": 1,
+      "improvement_task": 1,
+      "project_status": 1
+    }
+  },
+  "potential_duplicates": [
+    {
+      "type": "test_entities",
+      "entities": [
+        "persistence-test",
+        "memory_persistence_test", 
+        "memory-server-test-fixed",
+        "memory-server-test-july-24-fixed",
+        "memory-server-test-correct-params",
+        "memory-server-post-restart-test",
+        "memory-server-restart-test-old-params"
+      ],
+      "issue": "7 test entities with overlapping purposes - many just testing basic functionality"
+    },
+    {
+      "type": "infrastructure_analysis",
+      "entities": [
+        "mcp-server-comprehensive-analysis",
+        "mcp-server-infrastructure-status"
+      ],
+      "issue": "Both analyze MCP server infrastructure status"
+    },
+    {
+      "type": "debugging_analysis", 
+      "entities": [
+        "mcp-tool-debugging-results",
+        "mcp-server-debugging-session-july-24"
+      ],
+      "issue": "Both document debugging sessions for MCP servers"
+    },
+    {
+      "type": "development_practices",
+      "entities": [
+        "production-quality-practices",
+        "development-toolchain-status"
+      ],
+      "issue": "Overlapping information about development practices and toolchain"
+    }
+  ],
+  "optimization_opportunities": [
+    "Consolidate test entities into single comprehensive test history entity",
+    "Merge overlapping infrastructure analysis entities",
+    "Combine debugging analysis entities with chronological organization", 
+    "Consolidate development practices information",
+    "Remove redundant observations across similar entities"
+  ]
+}

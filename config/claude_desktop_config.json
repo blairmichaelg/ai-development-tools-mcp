@@ -1,0 +1,86 @@
+{
+  "mcpServers": {
+    "code-analysis": {
+      "command": "python",
+      "args": [
+        "-m",
+        "code_analysis.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "doc-validation": {
+      "command": "python",
+      "args": [
+        "-m",
+        "doc_validation_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "critique-refine": {
+      "command": "python",
+      "args": [
+        "-m",
+        "critique_refine.server_fully_integrated"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "memory": {
+      "command": "python",
+      "args": [
+        "-m",
+        "memory_graph_server.main"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "semantic-refactor": {
+      "command": "python",
+      "args": [
+        "-m",
+        "semantic_refactor_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "test-runner": {
+      "command": "python",
+      "args": [
+        "-m",
+        "test_runner_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "code-graph": {
+      "command": "python",
+      "args": [
+        "-m",
+        "code_graph_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "github": {
+      "command": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server\\github-mcp-server.exe",
+      "args": [],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server"
+    }
+  }
+}

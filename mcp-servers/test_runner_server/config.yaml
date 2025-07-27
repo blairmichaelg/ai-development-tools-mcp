@@ -1,0 +1,184 @@
+# Test Runner Server 2 Configuration
+server:
+  name: "test-runner-server-2"
+  version: "2.0.0"
+  description: "Advanced MCP test runner with intelligent features"
+  
+# Execution Settings
+execution:
+  # Parallel execution
+  max_workers: 4  # Auto-detect based on CPU cores
+  worker_timeout: 300  # 5 minutes per worker
+  chunk_size: 10  # Tests per worker chunk
+  
+  # Test timeouts
+  default_timeout: 60  # seconds
+  slow_test_threshold: 10  # seconds
+  
+  # Retry configuration
+  max_retries: 2
+  retry_on_failure: true
+  retry_delay: 1  # seconds
+
+# Test Discovery
+discovery:
+  # File patterns
+  test_patterns:
+    - "test_*.py"
+    - "*_test.py"
+    - "tests.py"
+  
+  # Directory patterns
+  test_directories:
+    - "tests"
+    - "test"
+    - "testing"
+  
+  # Exclusion patterns
+  exclude_patterns:
+    - "venv/*"
+    - ".venv/*"
+    - "__pycache__/*"
+    - "*.pyc"
+    - ".git/*"
+    - "node_modules/*"
+  
+  # Search depth
+  max_depth: 10
+  follow_symlinks: false
+
+# Coverage Analysis
+coverage:
+  enabled: true
+  minimum_threshold: 80.0  # percentage
+  fail_under: false  # don't fail on low coverage
+  
+  # Coverage types
+  branch_coverage: true
+  line_coverage: true
+  
+  # Reporting
+  html_report: true
+  xml_report: true
+  json_report: true
+  terminal_report: true
+  
+  # Exclusions
+  exclude_lines:
+    - "pragma: no cover"
+    - "def __repr__"
+    - "if self.debug:"
+    - "if settings.DEBUG"
+    - "raise AssertionError"
+    - "raise NotImplementedError"
+
+# Performance Monitoring
+performance:
+  enabled: true
+  profile_memory: true
+  profile_time: true
+  benchmark_mode: false
+  
+  # Thresholds
+  memory_limit_mb: 1024
+  slow_test_threshold: 5.0  # seconds
+  
+  # Profiling options
+  line_profiler: false  # Enable for detailed line profiling
+  memory_profiler: false  # Enable for memory profiling
+
+# Reporting
+reporting:
+  # Output formats
+  formats:
+    - "terminal"
+    - "json"
+    - "html"
+    - "junit"
+  
+  # Report locations
+  output_directory: "test-reports"
+  archive_reports: true
+  max_archived_reports: 10
+  
+  # Rich terminal output
+  use_rich_output: true
+  show_test_tree: true
+  show_progress_bar: true
+
+# Caching
+caching:
+  enabled: true
+  cache_directory: ".pytest_cache"
+  cache_test_results: true
+  cache_duration_hours: 24
+  
+  # Incremental testing
+  incremental_mode: true
+  track_file_changes: true
+
+# Watch Mode
+watch:
+  enabled: false  # Enable via tool parameter
+  polling_interval: 0.5  # seconds
+  debounce_delay: 1.0  # seconds
+  
+  # Watch patterns
+  watch_patterns:
+    - "*.py"
+    - "*.yaml"
+    - "*.json"
+    - "*.toml"
+  
+  # Auto-restart on changes
+  auto_restart: true
+
+# Framework Detection
+frameworks:
+  auto_detect: true
+  preference_order:
+    - "pytest"
+    - "unittest"
+    - "nose2"
+    - "tox"
+  
+  # Framework-specific settings
+  pytest:
+    plugins:
+      - "pytest-xdist"
+      - "pytest-cov"
+      - "pytest-benchmark"
+      - "pytest-html"
+      - "pytest-sugar"
+    markers:
+      - "slow"
+      - "integration"
+      - "unit"
+      - "smoke"
+  
+  unittest:
+    test_loader: "unittest.TestLoader"
+    verbosity: 2
+
+# AI Integration (Optional)
+ai_analysis:
+  enabled: false  # Enable if API keys available
+  failure_analysis: true
+  suggestion_generation: true
+  
+  # Provider settings
+  openai:
+    model: "gpt-4o"
+    max_tokens: 1000
+  
+  anthropic:
+    model: "claude-3-sonnet-20240229"
+    max_tokens: 1000
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "test-runner.log"
+  max_size_mb: 10
+  backup_count: 5

@@ -1,67 +1,88 @@
 {
   "mcpServers": {
-    "code-analysis-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.code_analysis.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
+    "code-analysis": {
+      "command": "python",
+      "args": [
+        "-m",
+        "code_analysis.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry"
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
       }
     },
-    "doc-validation-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\mcp_servers\\doc_validation_server\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.doc_validation_server.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
+    "doc-validation": {
+      "command": "python",
+      "args": [
+        "-m",
+        "doc_validation_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry"
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
       }
     },
-    "semantic-refactor-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\mcp_servers\\semantic_refactor_server\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.semantic_refactor_server.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
+    "critique-refine": {
+      "command": "python",
+      "args": [
+        "-m",
+        "critique_refine.server_fully_integrated"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry"
-      }
-    },
-    "test-runner-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\mcp_servers\\test_runner_server\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.test_runner_server.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
-      "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry"
-      }
-    },
-    "critique-refine-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.critique_refine.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
-      "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry",
-        "GOOGLE_API_KEY": "${GOOGLE_API_KEY}"
-      }
-    },
-    "code-graph-server": {
-      "command": "C:\\users\\michael\\projects\\cline-tool-foundry\\.venv\\Scripts\\python.exe",
-      "args": ["-m", "mcp_servers.code_graph_server.server"],
-      "cwd": "C:\\users\\michael\\projects\\cline-tool-foundry",
-      "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\cline-tool-foundry"
-      }
-    },
-    "github": {
-      "command": "C:\\users\\michael\\projects\\global-mcp-servers\\github-mcp-server\\github-mcp-server.exe",
-      "args": ["stdio"],
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
       }
     },
     "memory": {
-      "command": "C:\\Users\\Michael\\.pyenv\\pyenv-win\\versions\\3.12.10\\python.exe",
-      "args": ["-m", "main"],
-      "cwd": "C:\\users\\michael\\projects\\global-mcp-servers\\memory",
+      "command": "python",
+      "args": [
+        "-m",
+        "memory_graph_server.main"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\users\\michael\\projects\\global-mcp-servers\\memory"
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "semantic-refactor": {
+      "command": "python",
+      "args": [
+        "-m",
+        "semantic_refactor_server.server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "test-analysis": {
+      "command": "python",
+      "args": [
+        "-m",
+        "test_runner_server.simple_server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "code-graph": {
+      "command": "python",
+      "args": [
+        "-m",
+        "code_graph_server"
+      ],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "env": {
+        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+      }
+    },
+    "github": {
+      "command": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server\\github-mcp-server.exe",
+      "args": ["stdio"],
+      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server",
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
       }
     }
   }

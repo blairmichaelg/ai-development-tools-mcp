@@ -1,0 +1,36 @@
+# Core MCP Framework
+fastmcp>=2.10.6
+mcp>=1.0.0
+pydantic>=2.0.0
+
+# Testing Frameworks Support
+pytest>=8.0.0
+pytest-cov>=4.0.0
+pytest-xdist>=3.0.0  # Parallel execution
+pytest-benchmark>=4.0.0  # Performance benchmarking
+pytest-html>=4.0.0  # HTML reporting
+pytest-json-report>=1.5.0  # JSON reporting
+pytest-mock>=3.12.0  # Mock testing
+pytest-asyncio>=0.23.0  # Async testing
+pytest-timeout>=2.3.0  # Test timeouts
+pytest-sugar>=1.0.0  # Better output
+
+# Coverage Analysis
+coverage>=7.0.0
+
+# Performance & Profiling
+psutil>=5.9.0  # System monitoring
+
+# File System Monitoring (Watch Mode)
+watchdog>=4.0.0
+
+# Reporting & Visualization
+rich>=13.0.0  # Beautiful terminal output
+
+# Configuration & Utilities
+pyyaml>=6.0.1
+toml>=0.10.2
+
+# Development & Testing
+black>=23.0.0
+flake8>=7.0.0

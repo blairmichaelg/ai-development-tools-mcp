@@ -1,0 +1,50 @@
+# Code Analysis Server Configuration
+name: "code-analysis-server"
+version: "2.0.0"
+show_banner: false
+
+# Cache configuration
+cache:
+  backend: "memory"  # Options: memory, redis
+  maxsize: 512       # Maximum number of cached items (memory backend)
+  ttl: 3600         # Default TTL in seconds (1 hour)
+  redis_url: null   # Redis connection URL (if using redis backend)
+  memcached_servers: null
+
+# Tool execution configuration
+tools:
+  timeout: 60           # Tool execution timeout in seconds
+  max_workers: 4        # Maximum parallel workers for analysis
+  batch_size: 10        # Batch size for batch operations
+  retry_attempts: 3     # Number of retry attempts for failed operations
+  retry_delay: 1.0      # Delay between retries in seconds
+
+# Security configuration
+security:
+  allowed_directories:
+    - "C:\\Users\\Michael\\projects"
+    - "C:\\Users\\Michael\\Documents"
+  max_file_size: 10485760  # 10MB in bytes
+  dangerous_patterns:
+    - "import os"
+    - "import sys"
+    - "import subprocess"
+    - "import shutil"
+    - "open("
+    - "file("
+    - "exec("
+    - "eval("
+    - "__import__"
+    - "getattr("
+    - "setattr("
+    - "delattr("
+    - "globals("
+    - "locals()"
+
+# Logging configuration
+logging:
+  level: "INFO"           # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "json"          # Format: json, text
+  file_path: null         # Log file path (null = console only)
+  max_size: 10485760      # Maximum log file size (10MB)
+  backup_count: 5         # Number of backup files to keep

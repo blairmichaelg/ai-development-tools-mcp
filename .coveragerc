@@ -1,0 +1,31 @@
+
+[run]
+branch = True
+source = C:\Users\Michael\projects\mcp-servers\test_runner_server\tests
+omit = */tests/*
+    */test/*
+    */.venv/*
+    */venv/*
+    */__pycache__/*
+    */site-packages/*
+
+[report]
+exclude_lines =
+pragma: no cover
+    def __repr__
+    if self.debug:
+    if settings.DEBUG
+    raise AssertionError
+    raise NotImplementedError
+    if 0:
+    if False:
+    if __name__ == .__main__.:
+
+[html]
+directory = .coverage-reports\html
+
+[xml]
+output = .coverage-reports\coverage.xml
+
+[json]
+output = .coverage-reports\coverage.json

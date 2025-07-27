@@ -1,4 +1,0 @@
-anyio
-black
-fastmcp
-flake8

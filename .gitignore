@@ -101,3 +101,5 @@ cline-tool-foundry/tools/gemini-cli-openai/
 fun-dead-trader/
 global-mcp-servers/github-mcp-server/
 global-mcp-servers/microsoft-mcp-server/
+# Claude-Gemini
+.claude-gemini/

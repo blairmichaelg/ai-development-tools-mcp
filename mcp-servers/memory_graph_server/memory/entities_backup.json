@@ -1,0 +1,72 @@
+{
+  "TestEntity": {
+    "name": "TestEntity",
+    "entity_type": "test",
+    "observations": [
+      "This is a test observation"
+    ],
+    "metadata": {
+      "test": true
+    },
+    "created_at": "2025-07-25T00:52:25.454070",
+    "updated_at": "2025-07-25T00:52:25.454070",
+    "tags": [],
+    "confidence_score": 1.0,
+    "source": "user_input",
+    "relations_count": 0
+  },
+  "Entity1": {
+    "name": "Entity1",
+    "entity_type": "concept",
+    "observations": [
+      "First entity observation"
+    ],
+    "metadata": {},
+    "created_at": "2025-07-25T00:53:21.634540",
+    "updated_at": "2025-07-25T00:53:21.634540",
+    "tags": [],
+    "confidence_score": 1.0,
+    "source": "user_input",
+    "relations_count": 1
+  },
+  "Entity2": {
+    "name": "Entity2",
+    "entity_type": "concept",
+    "observations": [
+      "Second entity observation"
+    ],
+    "metadata": {},
+    "created_at": "2025-07-25T00:53:21.634540",
+    "updated_at": "2025-07-25T00:53:21.634540",
+    "tags": [],
+    "confidence_score": 1.0,
+    "source": "user_input",
+    "relations_count": 1
+  },
+  "MCP Server Optimization Project - All Phases Complete": {
+    "name": "MCP Server Optimization Project - All Phases Complete",
+    "entity_type": "project_milestone",
+    "observations": [
+      "Successfully completed optimization of all 7 MCP servers in systematic phases",
+      "Doc-validation server optimization completed - Phase 3 finished",
+      "All servers now have modular architecture, enhanced error handling, and improved performance",
+      "Fixed import issues, dependency handling, and FastMCP compatibility across all servers"
+    ],
+    "metadata": {
+      "completion_date": "2025-07-25",
+      "total_phases": 7,
+      "servers_optimized": 7,
+      "status": "completed"
+    },
+    "created_at": "2025-07-25T01:34:38.824679",
+    "updated_at": "2025-07-25T01:34:38.824679",
+    "tags": [
+      "project-complete",
+      "mcp-optimization",
+      "architecture"
+    ],
+    "confidence_score": 1.0,
+    "source": "optimization_completion",
+    "relations_count": 0
+  }
+}
