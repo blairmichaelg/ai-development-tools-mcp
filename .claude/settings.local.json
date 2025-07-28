@@ -250,7 +250,19 @@
       "mcp__semantic-refactor__generate_code_summary",
       "Bash(true)",
       "mcp__semantic-refactor__suggest_refactoring_pattern",
-      "mcp__code-graph__test_simple"
+      "mcp__code-graph__test_simple",
+      "Bash(tasklist:*)",
+      "Bash(taskkill:*)",
+      "mcp__code-graph__find_references",
+      "mcp__code-graph__search_semantic",
+      "mcp__code-graph__get_dependency_analysis",
+      "mcp__code-graph__get_quality_report",
+      "mcp__code-graph__get_complexity_hotspots",
+      "mcp__code-graph__get_call_graph",
+      "mcp__code-graph__get_class_hierarchy",
+      "mcp__semantic-refactor__detect_code_patterns",
+      "mcp__semantic-refactor__suggest_performance_optimizations",
+      "Bash(git add:*)"
     ]
   },
   "enableAllProjectMcpServers": true,

@@ -34,14 +34,14 @@ def main():
     mcp = FastMCP(name="semantic-refactor-server")
     
     # Register core tools
-    mcp.tool()(find_unused_symbols)
-    mcp.tool()(suggest_refactoring_pattern)
-    mcp.tool()(generate_code_summary)
+    mcp.tool(find_unused_symbols)
+    mcp.tool(suggest_refactoring_pattern)
+    mcp.tool(generate_code_summary)
     
     # Register enhanced tools
-    mcp.tool()(analyze_code_dependencies)
-    mcp.tool()(detect_code_patterns)
-    mcp.tool()(suggest_performance_optimizations)
+    mcp.tool(analyze_code_dependencies)
+    mcp.tool(detect_code_patterns)
+    mcp.tool(suggest_performance_optimizations)
     
     # Run server
     mcp.run(show_banner=False)

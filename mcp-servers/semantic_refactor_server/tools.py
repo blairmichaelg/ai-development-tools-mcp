@@ -42,7 +42,7 @@ def find_unused_symbols(scope: str) -> List[SymbolLocation]:
     )]
 
 
-async def suggest_refactoring_pattern(pattern_name: str, file_path: str) -> List[RefactoringOpportunity]:
+def suggest_refactoring_pattern(pattern_name: str, file_path: str) -> Dict[str, Any]:
     """Suggest refactoring patterns for the given file.
     
     Args:
@@ -50,30 +50,53 @@ async def suggest_refactoring_pattern(pattern_name: str, file_path: str) -> List
         file_path: Path to the file to analyze
         
     Returns:
-        List of refactoring opportunities
+        Dictionary with refactoring analysis results
     """
-    validation = validate_python_file(file_path)
-    if not validation['is_valid']:
-        return []
-    
-    analyzer = PatternAnalyzer(config.to_dict())
-    result = analyzer.analyze(file_path, pattern_name)
-    
-    # Convert PatternMatch objects to RefactoringOpportunity objects
-    opportunities = []
-    if hasattr(result, 'patterns_found'):
-        for pattern in result.patterns_found:
-            opportunity = RefactoringOpportunity(
-                file_path=file_path,
-                line_start=pattern.line_number,
-                line_end=pattern.end_line_number or pattern.line_number,
-                pattern_name=pattern.pattern_name,
-                description=pattern.description,
-                suggested_change='; '.join(pattern.suggestions) if pattern.suggestions else 'No specific suggestions available'
-            )
-            opportunities.append(opportunity)
-    
-    return opportunities
+    try:
+        validation = validate_python_file(file_path)
+        if not validation['is_valid']:
+            return {
+                "success": False,
+                "error": f"File validation failed: {validation.get('error', 'Unknown error')}",
+                "pattern_name": pattern_name,
+                "file_path": file_path,
+                "opportunities": []
+            }
+        
+        analyzer = PatternAnalyzer(config.to_dict())
+        result = analyzer.analyze(file_path, pattern_name)
+        
+        # Convert PatternMatch objects to RefactoringOpportunity objects
+        opportunities = []
+        if hasattr(result, 'patterns_found') and result.patterns_found:
+            for pattern in result.patterns_found:
+                opportunity = {
+                    "file_path": file_path,
+                    "line_start": pattern.line_number,
+                    "line_end": pattern.end_line_number or pattern.line_number,
+                    "pattern_name": pattern.pattern_name,
+                    "description": pattern.description,
+                    "suggested_change": '; '.join(pattern.suggestions) if hasattr(pattern, 'suggestions') and pattern.suggestions else 'No specific suggestions available'
+                }
+                opportunities.append(opportunity)
+        
+        return {
+            "success": True,
+            "pattern_name": pattern_name,
+            "file_path": file_path,
+            "opportunities": opportunities,
+            "total_patterns_found": len(opportunities),
+            "analysis_result": result.to_dict() if hasattr(result, 'to_dict') else str(result)
+        }
+        
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e),
+            "pattern_name": pattern_name,
+            "file_path": file_path,
+            "opportunities": []
+        }
 
 
 async def generate_code_summary(file_path: str, entity_name: str) -> CodeSummary:

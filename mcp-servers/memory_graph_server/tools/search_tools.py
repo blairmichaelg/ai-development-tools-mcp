@@ -64,7 +64,27 @@ class OptimizedSearchEngine:
                     rel.to_entity for rel in self.kg.relation_index.get(entity_name, [])
                 ][:5]
                 
-                from main_optimized import SearchResult
+                # Robust import handling for SearchResult
+                try:
+                    from main_optimized import SearchResult
+                except ImportError:
+                    try:
+                        from main import SearchResult
+                    except ImportError:
+                        try:
+                            from memory_graph_server.main import SearchResult
+                        except ImportError:
+                            # Fallback - define SearchResult locally
+                            from dataclasses import dataclass
+                            from typing import List
+                            @dataclass
+                            class SearchResult:
+                                entity_name: str
+                                entity_type: str  
+                                match_score: float
+                                match_reason: str
+                                observations: List[str]
+                                related_entities: List[str]
                 return [SearchResult(
                     entity_name=entity_name,
                     entity_type=entity.entity_type,
@@ -101,7 +121,27 @@ class OptimizedSearchEngine:
                     rel.to_entity for rel in self.kg.relation_index.get(entity_name, [])
                 ][:5]
                 
-                from main_optimized import SearchResult
+                # Robust import handling for SearchResult
+                try:
+                    from main_optimized import SearchResult
+                except ImportError:
+                    try:
+                        from main import SearchResult
+                    except ImportError:
+                        try:
+                            from memory_graph_server.main import SearchResult
+                        except ImportError:
+                            # Fallback - define SearchResult locally
+                            from dataclasses import dataclass
+                            from typing import List
+                            @dataclass
+                            class SearchResult:
+                                entity_name: str
+                                entity_type: str  
+                                match_score: float
+                                match_reason: str
+                                observations: List[str]
+                                related_entities: List[str]
                 result = SearchResult(
                     entity_name=entity_name,
                     entity_type=entity.entity_type,

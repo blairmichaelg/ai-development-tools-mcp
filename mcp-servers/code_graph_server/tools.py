@@ -290,13 +290,18 @@ class CodeIndexer:
         Public method to trigger the code indexing.
         If indexing is already in progress, it will log a message and return.
         """
-        if self.status == "indexing":
-            logger.info("Code indexing is already in progress.")
-            return "Code indexing is already in progress."
-        
-        self.index_task = asyncio.create_task(self._perform_indexing())
-        await self.index_task
-        return f"Code indexing completed. {len(self.symbol_index)} symbols indexed from {self.project_root}"
+        try:
+            if self.status == "indexing":
+                logger.info("Code indexing is already in progress.")
+                return "Code indexing is already in progress."
+            
+            self.index_task = asyncio.create_task(self._perform_indexing())
+            await self.index_task
+            return f"Code indexing completed. {len(self.symbol_index)} symbols indexed from {self.project_root}"
+        except Exception as e:
+            logger.error(f"Error in build_index: {e}", exc_info=True)
+            self.status = "idle"  # Reset status on error
+            return f"Error during indexing: {e}"
 
     async def _perform_indexing(self, max_concurrent_files: int = 5):
         """Performs the actual indexing process with concurrent file processing."""
