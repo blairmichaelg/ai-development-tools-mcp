@@ -6,7 +6,7 @@
 
 **Enterprise-grade AI development tools powered by the Model Context Protocol (MCP)**
 
-A comprehensive suite of specialized MCP servers providing 50+ intelligent development tools for code analysis, testing, documentation, refactoring, and more. Built for seamless integration with Claude Code and other MCP-compatible AI assistants.
+A comprehensive suite of specialized MCP servers providing 50+ intelligent development tools for code analysis, testing, documentation, refactoring, and more. Built for seamless integration with Claude Desktop and other MCP-compatible AI assistants.
 
 ---
 
@@ -28,7 +28,7 @@ A comprehensive suite of specialized MCP servers providing 50+ intelligent devel
 ✅ **Comprehensive Testing** - 132+ tests with 86%+ pass rate, 77%+ coverage  
 ✅ **Multi-Language Support** - Python 3.8+, Go 1.23.7  
 ✅ **Plug & Play Setup** - Automated installation and configuration  
-✅ **Broad Compatibility** - Works with Claude Code, Cline, and MCP-compatible clients  
+✅ **Broad Compatibility** - Works with Claude Desktop, Cline, and MCP-compatible clients  
 ✅ **AI-Powered Analysis** - Google Generative AI integration for intelligent insights  
 ✅ **Performance Optimized** - FastMCP framework with async operations  
 
@@ -71,7 +71,7 @@ git clone https://github.com/blairmichaelg/ai-development-tools-mcp.git
 cd ai-development-tools-mcp
 python3 -m venv mcp-servers/.venv
 source mcp-servers/.venv/bin/activate
-pip install -r mcp-servers/requirements-all.txt
+find mcp-servers -name "requirements.txt" -exec pip install -r {} \;
 ```
 
 ### Configure Claude Desktop
@@ -216,8 +216,8 @@ docker-compose up -d
 
 **Tools**: `create_entities`, `create_relations`, `search_graph`, `export_graph`, `get_stats`
 
-### 7. GitHub MCP Server
-**Complete GitHub API integration**
+### 7. GitHub MCP Server (External)
+**Complete GitHub API integration (external dependency)**
 
 - 🔧 100+ GitHub API tools
 - 📝 Issues and PRs management
@@ -225,7 +225,7 @@ docker-compose up -d
 - 📊 Repository analytics
 - 🚀 Written in Go for performance
 
-**Tools**: See [GitHub MCP Server documentation](mcp-servers/github-mcp-server/)
+**Status**: This server is configured in `.mcp.json` but requires separate installation. See the [official GitHub MCP Server](https://github.com/modelcontextprotocol/servers) for installation instructions.
 
 ---
 
@@ -384,7 +384,8 @@ ai-development-tools-mcp/
    ```bash
    python3 -m venv mcp-servers/.venv
    source mcp-servers/.venv/bin/activate
-   pip install -r mcp-servers/requirements-dev.txt
+   pip install pre-commit black flake8 pytest pytest-cov pytest-asyncio mypy
+   find mcp-servers -name "requirements.txt" -exec pip install -r {} \;
    ```
 
 4. **Install pre-commit hooks:**
@@ -452,8 +453,9 @@ Current test coverage:
 
 ## 📚 Documentation
 
-- **[CLAUDE.md](CLAUDE.md)** - Comprehensive guidance for Claude Code integration
+- **[CLAUDE.md](CLAUDE.md)** - Comprehensive guidance for Claude Desktop integration
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - Contribution guidelines
+- **[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)** - Community code of conduct
 - **[SECURITY.md](SECURITY.md)** - Security policy and vulnerability reporting
 - **[Test Runner Server](mcp-servers/test_runner_server/README.md)** - Detailed test runner documentation
 

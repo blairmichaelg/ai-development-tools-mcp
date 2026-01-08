@@ -15,7 +15,7 @@ Thank you for your interest in contributing to AI Development Tools MCP! This do
 
 ## Code of Conduct
 
-This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code. Please report unacceptable behavior to the project maintainers.
+This project adheres to a Code of Conduct (see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)). By participating, you are expected to uphold this code. Please report unacceptable behavior to the project maintainers.
 
 ## Getting Started
 
@@ -49,8 +49,7 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 
 5. **Install development dependencies:**
    ```bash
-   pip install -r mcp-servers/requirements-dev.txt
-   pip install pre-commit black flake8 pytest pytest-cov pytest-asyncio
+   pip install pre-commit black flake8 pytest pytest-cov pytest-asyncio mypy
    ```
 
 6. **Install pre-commit hooks:**
@@ -205,7 +204,7 @@ def _internal_helper():
 Use type hints for all public APIs:
 
 ```python
-from typing import List, Dict, Optional, Union
+from typing import Any, Dict, List, Optional, Union
 
 def process_files(
     file_paths: List[str],
