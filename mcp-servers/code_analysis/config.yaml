@@ -22,8 +22,8 @@ tools:
 # Security configuration
 security:
   allowed_directories:
-    - "C:\\Users\\Michael\\projects"
-    - "C:\\Users\\Michael\\Documents"
+    - "C:\\Users\\azureuser\\projects"
+    - "C:\\Users\\azureuser\\Documents"
   max_file_size: 10485760  # 10MB in bytes
   dangerous_patterns:
     - "import os"

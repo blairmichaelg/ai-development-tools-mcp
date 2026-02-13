@@ -1,88 +1,80 @@
 {
   "mcpServers": {
     "code-analysis": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "code_analysis.server"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "doc-validation": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "doc_validation_server.server"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "critique-refine": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "critique_refine.server_fully_integrated"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "memory": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "memory_graph_server.main"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "semantic-refactor": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
         "semantic_refactor_server.server"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "test-analysis": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
-        "test_runner_server.simple_server"
+        "test_runner_server.server"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     },
     "code-graph": {
-      "command": "python",
+      "command": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers\\.venv\\Scripts\\python.exe",
       "args": [
         "-m",
-        "code_graph_server"
+        "code_graph_server.server_optimized"
       ],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers",
+      "cwd": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers",
       "env": {
-        "PYTHONPATH": "C:\\Users\\Michael\\projects\\mcp-servers"
-      }
-    },
-    "github": {
-      "command": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server\\github-mcp-server.exe",
-      "args": ["stdio"],
-      "cwd": "C:\\Users\\Michael\\projects\\mcp-servers\\github-mcp-server",
-      "env": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+        "PYTHONPATH": "C:\\Users\\azureuser\\Repositories\\ai-development-tools-mcp\\mcp-servers"
       }
     }
   }
