@@ -1,0 +1,7 @@
+# API Keys for MCP Servers
+
+# Required for 'critique-refine' server (uses Google Gemini)
+GOOGLE_API_KEY=your_google_api_key_here
+
+# Required for 'github' server (if you install it manually)
+GITHUB_PERSONAL_ACCESS_TOKEN=your_github_token_here

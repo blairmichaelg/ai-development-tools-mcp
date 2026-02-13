@@ -88,6 +88,7 @@ dmypy.json
 claude_desktop_config.json.backup
 tmpclaude-*
 nul
+mcp_config_snippet.json
 
 # Project specific
 knowledge_graph.json
