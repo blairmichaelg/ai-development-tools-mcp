@@ -9,6 +9,10 @@ from pathlib import Path
 from typing import Dict, List, Optional, Any, Tuple
 import logging
 import re
+import datetime
+import os
+import glob
+import fnmatch
 
 from ..models import CoverageData, TestExecutionResult, TestCase
 
@@ -16,9 +20,21 @@ from ..models import CoverageData, TestExecutionResult, TestCase
 class CoverageAnalyzer:
     """Advanced code coverage analysis with multiple reporting formats."""
     
-    def __init__(self, source_paths: List[str], logger: Optional[logging.Logger] = None):
-        self.source_paths = source_paths
+    def __init__(self, source_paths: List[str], logger: Optional[logging.Logger] = None, 
+                 coverage_threshold: float = 80.0, branch_coverage_enabled: bool = True,
+                 exclude_patterns: Optional[List[str]] = None):
+        self.source_paths = source_paths if isinstance(source_paths, list) else [source_paths]
+        # Handle case where source_paths is a single string passed as a list
+        if len(self.source_paths) == 1 and isinstance(self.source_paths[0], str) and os.path.exists(self.source_paths[0]) and os.path.isdir(self.source_paths[0]):
+             self.project_root = self.source_paths[0]
+        else:
+             self.project_root = os.getcwd()
+
         self.logger = logger or logging.getLogger(__name__)
+        self.coverage_threshold = coverage_threshold
+        self.branch_coverage_enabled = branch_coverage_enabled
+        self.exclude_patterns = exclude_patterns or []
+        self.include_patterns = []
         
         # Coverage configuration
         self.coverage_config = {
@@ -442,7 +458,299 @@ output = {json_file}
         
         with open(trends_path, 'w') as f:
             json.dump(trend_data, f, indent=2)
-    
+
+    def run_coverage_analysis(self, test_cases: List[TestCase]) -> CoverageData:
+        """Run coverage analysis on specific test cases."""
+        # For this implementation, we'll build a command that runs these tests
+        # In a real scenario, we might need more complex logic to target specific tests
+        test_files = list(set(tc.location.file_path for tc in test_cases if tc.location and tc.location.file_path))
+        
+        if not test_files:
+            return CoverageData(0, 0, 0.0)
+            
+        cmd = ["pytest"] + test_files
+        self._run_coverage_analysis(cmd)
+        
+        # Parse results
+        results = self._parse_coverage_results()
+        return self._calculate_overall_coverage(results)
+
+    def parse_coverage_report(self, report_output: str) -> CoverageData:
+        """Parse coverage report output from string."""
+        # This is a simplified parser for specific text output format
+        lines = report_output.strip().split('\n')
+        total_line = next((line for line in lines if line.strip().startswith('TOTAL')), None)
+        
+        if total_line:
+            parts = total_line.split()
+            # Format: TOTAL Stmts Miss Cover
+            if len(parts) >= 4:
+                try:
+                    stmts = int(parts[1])
+                    miss = int(parts[2])
+                    cover_str = parts[3].replace('%', '')
+                    cover = float(cover_str)
+                    return CoverageData(
+                        covered_lines=stmts-miss,
+                        total_lines=stmts,
+                        coverage_percentage=cover
+                    )
+                except ValueError:
+                    pass
+                    
+        return CoverageData(0, 0, 0.0)
+
+    def parse_coverage_json(self, json_data: Dict[str, Any]) -> Tuple[CoverageData, Dict[str, CoverageData]]:
+        """Parse JSON coverage report."""
+        totals = json_data.get('totals', {})
+        files = json_data.get('files', {})
+        
+        overall = CoverageData(
+            covered_lines=totals.get('covered_lines', 0),
+            total_lines=totals.get('num_statements', 0),
+            coverage_percentage=totals.get('percent_covered', 0.0),
+            excluded_lines=[totals.get('excluded_lines', 0)] if 'excluded_lines' in totals else []
+        )
+        
+        file_coverage = {}
+        for path, data in files.items():
+            summary = data.get('summary', {})
+            file_coverage[path] = CoverageData(
+                covered_lines=summary.get('covered_lines', 0),
+                total_lines=summary.get('num_statements', 0),
+                coverage_percentage=summary.get('percent_covered', 0.0),
+                missing_lines=data.get('missing_lines', [])
+            )
+            
+        return overall, file_coverage
+
+    def generate_coverage_report(self, overall_coverage: CoverageData, file_coverage: Dict[str, CoverageData]) -> Dict[str, Any]:
+        """Generate comprehensive coverage report."""
+        summary = {
+            "overall_coverage": overall_coverage.coverage_percentage,
+            "branch_coverage": overall_coverage.branch_coverage or 0.0,
+            "function_coverage": overall_coverage.function_coverage or 0.0,
+            "total_files": len(file_coverage)
+        }
+        
+        file_details = {}
+        for path, data in file_coverage.items():
+            file_details[path] = {
+                "coverage": data.coverage_percentage,
+                "missing_lines": data.missing_lines
+            }
+            
+        recommendations = []
+        if overall_coverage.coverage_percentage < self.coverage_threshold:
+            recommendations.append(f"Overall coverage ({overall_coverage.coverage_percentage}%) is below threshold ({self.coverage_threshold}%). Increase test coverage.")
+        
+        for path, data in file_coverage.items():
+            if data.coverage_percentage < self.coverage_threshold:
+                recommendations.append(f"File {path} has low coverage ({data.coverage_percentage}%). Add more tests.")
+                
+        return {
+            "summary": summary,
+            "file_details": file_details,
+            "coverage_gaps": self.identify_coverage_gaps(file_coverage),
+            "recommendations": recommendations
+        }
+
+    def identify_coverage_gaps(self, file_coverage: Dict[str, CoverageData]) -> Dict[str, Any]:
+        """Identify coverage gaps and missing tests."""
+        files_below_threshold = []
+        critical_missing_lines = []
+        
+        for path, data in file_coverage.items():
+            if data.coverage_percentage < self.coverage_threshold:
+                files_below_threshold.append({
+                    "file_path": path,
+                    "coverage": data.coverage_percentage,
+                    "missing_lines": data.missing_lines
+                })
+                
+            if data.missing_lines:
+                critical_missing_lines.extend([(path, line) for line in data.missing_lines])
+
+        return {
+            "files_below_threshold": files_below_threshold,
+            "uncovered_functions": [], # Placeholder requiring AST analysis
+            "critical_missing_lines": critical_missing_lines
+        }
+
+    def calculate_branch_coverage(self, branch_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Calculate branch coverage from coverage data."""
+        files = branch_data.get("files", {})
+        file_branch_coverage = {}
+        total_branches = 0
+        total_covered = 0
+        
+        for path, data in files.items():
+            branches = data.get("branches", {})
+            t = branches.get("total", 0)
+            c = branches.get("covered", 0)
+            total_branches += t
+            total_covered += c
+            
+            if t > 0:
+                file_branch_coverage[path] = (c / t) * 100
+            else:
+                file_branch_coverage[path] = 100.0 if t==0 else 0.0
+                
+        overall = (total_covered / total_branches * 100) if total_branches > 0 else 0.0
+        
+        return {
+            "overall_branch_coverage": overall,
+            "file_branch_coverage": file_branch_coverage
+        }
+        
+    def suggest_tests_for_uncovered_code(self, file_path: str, missing_lines: List[int]) -> List[str]:
+        """Suggest tests for uncovered code."""
+        # Simple heuristic suggestions based on file content content matching could be better with AST
+        suggestions = []
+        try:
+            with open(file_path, 'r') as f:
+                content = f.readlines()
+                
+            for line_num in missing_lines:
+                idx = line_num - 1
+                if 0 <= idx < len(content):
+                    line = content[idx].strip()
+                    if "def " in line:
+                         func_name = line.split("def ")[1].split("(")[0]
+                         suggestions.append(f"Create test for function '{func_name}'")
+                    elif "if " in line:
+                         suggestions.append(f"Add test case to cover condition at line {line_num}: '{line}'")
+                    elif "raise " in line:
+                         suggestions.append(f"Add test case to verify exception at line {line_num}: '{line}'")
+                         
+            if not suggestions:
+                 suggestions.append(f"Add tests covering lines {missing_lines} in {file_path}")
+
+        except Exception as e:
+            self.logger.warning(f"Could not read file {file_path} for suggestions: {e}")
+            suggestions.append(f"Review missing lines in {file_path}")
+            
+        return suggestions
+
+    def analyze_coverage_threshold(self, coverage_data: CoverageData) -> Dict[str, Any]:
+        """Analyze coverage against thresholds."""
+        meets = coverage_data.coverage_percentage >= self.coverage_threshold
+        result = {
+            "meets_threshold": meets,
+            "threshold": self.coverage_threshold,
+            "actual_coverage": coverage_data.coverage_percentage
+        }
+        
+        if meets:
+            result["margin"] = coverage_data.coverage_percentage - self.coverage_threshold
+        else:
+            result["deficit"] = self.coverage_threshold - coverage_data.coverage_percentage
+            
+        return result
+        
+    def generate_html_coverage_report(self, overall: CoverageData, file_coverage: Dict[str, CoverageData]) -> str:
+        """Generate HTML coverage report."""
+        # Simple HTML generation
+        rows = []
+        for path, data in file_coverage.items():
+            rows.append(f"<tr><td>{path}</td><td>{data.coverage_percentage:.1f}%</td></tr>")
+            
+        html = f"""
+        <html>
+        <head><style>body {{ font-family: sans-serif; }}</style></head>
+        <body>
+            <h1>Coverage Report</h1>
+            <p>Overall Coverage: {overall.coverage_percentage:.1f}%</p>
+            <table>
+                <tr><th>File</th><th>Coverage</th></tr>
+                {''.join(rows)}
+            </table>
+        </body>
+        </html>
+        """
+        return html
+
+    def track_coverage_over_time(self, historical_data: List[Dict[str, Any]], current_coverage: float) -> Dict[str, Any]:
+        """Track coverage changes over time."""
+        if not historical_data:
+             return {"trend_direction": "stable", "coverage_change": 0.0, "trend_analysis": "No history", "recommendations": []}
+             
+        start_coverage = historical_data[0]["coverage"]
+        change = current_coverage - start_coverage
+        
+        direction = "stable"
+        if change > 0.1: direction = "increasing"
+        elif change < -0.1: direction = "decreasing"
+        
+        return {
+            "trend_direction": direction,
+            "coverage_change": change,
+            "trend_analysis": f"Coverage {direction} by {abs(change):.1f}%",
+            "recommendations": []
+        }
+
+    def _should_exclude_file(self, file_path: str) -> bool:
+        """Check if file should be excluded from coverage."""
+        if not self.exclude_patterns:
+            return False
+            
+        for pattern in self.exclude_patterns:
+            if fnmatch.fnmatch(file_path, pattern):
+                return True
+        return False
+        
+    def analyze_coverage_diff(self, previous: Dict[str, CoverageData], current: Dict[str, CoverageData]) -> Dict[str, Any]:
+        """Analyze coverage differences between runs."""
+        improved = []
+        regressed = []
+        new_files = []
+        removed = []
+        
+        all_files = set(previous.keys()) | set(current.keys())
+        
+        for f in all_files:
+            if f in previous and f in current:
+                diff = current[f].coverage_percentage - previous[f].coverage_percentage
+                if diff > 0.01:
+                    improved.append({"file_path": f, "change": diff})
+                elif diff < -0.01:
+                    regressed.append({"file_path": f, "change": diff})
+            elif f in current:
+                new_files.append(f)
+            else:
+                removed.append(f)
+                
+        return {
+            "improved_files": improved,
+            "regressed_files": regressed,
+            "new_files": new_files,
+            "removed_files": removed,
+            "overall_change": 0.0 # Placeholder
+        }
+
+    def _get_current_time(self) -> str:
+        """Get current timestamp."""
+        return datetime.datetime.now().isoformat()
+
+    def enhance_test_result_with_coverage(self, result: TestExecutionResult) -> Dict[str, Any]:
+        """Enhance test result with coverage analysis."""
+        analysis = {}
+        if result.overall_coverage:
+            analysis = self.analyze_coverage_threshold(result.overall_coverage)
+            
+        gaps = {}
+        if result.file_coverage:
+            gaps = self.identify_coverage_gaps(result.file_coverage)
+            
+        enhanced = {
+            "coverage_analysis": {
+                **analysis,
+                "coverage_gaps": gaps,
+                "recommendations": ["Review coverage gaps"]
+            }
+        }
+        return enhanced
+        
     def get_coverage_paths(self) -> Dict[str, str]:
         """Get paths to generated coverage reports."""
         return {

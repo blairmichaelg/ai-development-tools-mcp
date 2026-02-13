@@ -250,6 +250,9 @@ class TestWatchManager:
         should_trigger = watch_manager._should_trigger_change(current_time)
         assert should_trigger is True
         
+        # Update last change time to simulate a change happened
+        watch_manager.last_change_time = datetime.fromtimestamp(current_time)
+        
         # Immediate second change should not trigger (debounced)
         should_trigger = watch_manager._should_trigger_change(current_time + 0.01)
         assert should_trigger is False

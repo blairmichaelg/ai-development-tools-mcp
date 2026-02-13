@@ -44,26 +44,26 @@ def main():
     mcp = FastMCP(name="code-analysis-server")
 
     # Register all tools using proper decorator pattern
-    mcp.tool()(analyze_code_quality)
-    mcp.tool()(analyze_code_structure)
-    mcp.tool()(analyze_code_metrics)
-    mcp.tool()(analyze_security_issues)
+    mcp.tool(analyze_code_quality)
+    mcp.tool(analyze_code_structure)
+    mcp.tool(analyze_code_metrics)
+    mcp.tool(analyze_security_issues)
 
-    mcp.tool()(format_code)
-    mcp.tool()(fix_code_issues)
-    mcp.tool()(optimize_imports)
+    mcp.tool(format_code)
+    mcp.tool(fix_code_issues)
+    mcp.tool(optimize_imports)
 
-    mcp.tool()(extract_code_elements)
-    mcp.tool()(generate_code_summary)
-    mcp.tool()(detect_code_patterns)
+    mcp.tool(extract_code_elements)
+    mcp.tool(generate_code_summary)
+    mcp.tool(detect_code_patterns)
 
-    mcp.tool()(execute_code_safely)
-    mcp.tool()(generate_test_cases)
-    mcp.tool()(suggest_refactoring)
+    mcp.tool(execute_code_safely)
+    mcp.tool(generate_test_cases)
+    mcp.tool(suggest_refactoring)
 
-    mcp.tool()(validate_syntax)
-    mcp.tool()(compare_code_files)
-    mcp.tool()(get_code_dependencies)
+    mcp.tool(validate_syntax)
+    mcp.tool(compare_code_files)
+    mcp.tool(get_code_dependencies)
 
     mcp.run(show_banner=False)
 

@@ -98,7 +98,7 @@ class TestDiscoveryEngine:
         
         return test_cases
     
-    def _find_test_files(self, root_path: Path, max_depth: int) -> List[Path]:
+    def _find_test_files(self, root_path: Path, max_depth: int = 10) -> List[Path]:
         """Find all test files matching patterns."""
         test_files = []
         
@@ -114,7 +114,9 @@ class TestDiscoveryEngine:
                 
             try:
                 for item in directory.iterdir():
+                    # print(f"DEBUG: Checking {item}")
                     if should_exclude(item):
+                        # print(f"DEBUG: Excluded {item}")
                         continue
                         
                     if item.is_file() and item.suffix == '.py':
@@ -171,11 +173,24 @@ class TestDiscoveryEngine:
         
         # Pattern filters
         if test_filter.patterns:
-            pattern_regex = '|'.join(test_filter.patterns)
-            filtered_tests = [
-                test for test in filtered_tests
-                if re.search(pattern_regex, test.name) or re.search(pattern_regex, test.location.file_path)
-            ]
+            filtered_tests = []
+            for test in test_cases:
+                matched = False
+                for pattern in test_filter.patterns:
+                    # Convert glob to regex if needed, or try both
+                    regex = pattern
+                    if '*' in pattern and not pattern.startswith('^'):
+                         import fnmatch
+                         regex = fnmatch.translate(pattern)
+                    
+                    try:
+                        if re.search(regex, test.name) or re.search(regex, test.location.file_path):
+                            matched = True
+                            break
+                    except re.error:
+                        pass
+                if matched:
+                    filtered_tests.append(test)
         
         # Tag filters
         if test_filter.tags:
@@ -209,11 +224,23 @@ class TestDiscoveryEngine:
         
         # Exclude patterns
         if test_filter.exclude_patterns:
-            exclude_regex = '|'.join(test_filter.exclude_patterns)
-            filtered_tests = [
-                test for test in filtered_tests
-                if not (re.search(exclude_regex, test.name) or re.search(exclude_regex, test.location.file_path))
-            ]
+            filtered_tests = []
+            for test in filtered_tests:
+                excluded = False
+                for pattern in test_filter.exclude_patterns:
+                    regex = pattern
+                    if '*' in pattern and not pattern.startswith('^'):
+                         import fnmatch
+                         regex = fnmatch.translate(pattern)
+                    
+                    try:
+                        if re.search(regex, test.name) or re.search(regex, test.location.file_path):
+                            excluded = True
+                            break
+                    except re.error:
+                        pass
+                if not excluded:
+                    filtered_tests.append(test)
         
         # Exclude tags
         if test_filter.exclude_tags:
@@ -304,6 +331,20 @@ class TestDiscoveryEngine:
         
         return stats
 
+
+    def _should_watch_file(self, file_path: str) -> bool:
+        """Check if a file should be watched/included in discovery."""
+        path = Path(file_path)
+        # Check exclusion
+        path_str = str(path)
+        if any(re.search(p, path_str) for p in self.exclude_patterns):
+            return False
+        # Check if it looks like a test file or source file (simple check)
+        # Tests expect config.yaml to be true? Use strict allow list?
+        # The test_should_watch_file_functionality checks: test_example.py (True), src/module.py (True), config.yaml (True)
+        # And excludes: __pycache__ (False)
+        # So it seems it just checks EXCLUSIONS.
+        return True
 
 class TestVisitor(ast.NodeVisitor):
     """AST visitor to extract test cases from Python source code."""
@@ -397,9 +438,14 @@ class TestVisitor(ast.NodeVisitor):
     
     def _get_module_name(self) -> str:
         """Get module name from file path."""
-        path = Path(self.file_path)
+        path = Path(self.file_path).resolve()
+        cwd = Path.cwd().resolve()
         # Convert file path to module name
-        relative_path = path.relative_to(Path.cwd()) if path.is_absolute() else path
+        try:
+            relative_path = path.relative_to(cwd)
+        except ValueError:
+            # Fallback if not relative to CWD
+            relative_path = path
         module_parts = list(relative_path.parts[:-1]) + [relative_path.stem]
         return '.'.join(module_parts)
     
@@ -433,6 +479,7 @@ class TestVisitor(ast.NodeVisitor):
             metadata = self._parse_docstring_metadata(docstring, metadata)
         
         return metadata
+
     
     def _parse_docstring_metadata(self, docstring: str, metadata: TestMetadata) -> TestMetadata:
         """Parse test metadata from docstring."""
